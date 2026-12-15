@@ -1,23 +1,22 @@
 const mongoose = require('mongoose');
 
-// Har company (tenant) ki details master DB me is format me save hongi
 const tenantSchema = new mongoose.Schema(
   {
-    name: { type: String, required: true },   // Company ka naam, jaise "Acme Corp"
-    subdomain: {                               // URL ka hissa, jaise "acme"
+    name: { type: String, required: true },   
+    subdomain: {                               
       type: String,
       required: true,
       unique: true,
       lowercase: true,
     },
-    dbUri: { type: String, required: true },  // Is tenant ka apna alag database
+    dbUri: { type: String, required: true },  
     branding: {
       primaryColor: { type: String, default: '#4f46e5' },
       logoUrl: { type: String, default: '' },
     },
-    isActive: { type: Boolean, default: true }, // false karne par tenant band ho jayega
+    isActive: { type: Boolean, default: true }, 
   },
-  { timestamps: true } // createdAt aur updatedAt apne aap lag jayenge
+  { timestamps: true } 
 );
 
 module.exports = tenantSchema;

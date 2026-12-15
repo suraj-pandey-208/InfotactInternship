@@ -1,16 +1,27 @@
-require('dotenv').config(); // .env ki values load karta hai (sabse pehle)
+require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
-require('./config/db'); // import karte hi master DB connect ho jayega
+require('./config/db');
+const resolveTenant = require('./middleware/resolveTenant');
 
 const app = express();
 
-app.use(cors({ origin: true, credentials: true })); // frontend ko API use karne deta hai
-app.use(express.json());                            // JSON body padhne ke liye
+app.use(cors({ origin: true, credentials: true }));
+app.use(express.json());
 
-// Test route: server chal raha hai ya nahi
 app.get('/health', (req, res) => {
   res.json({ ok: true, message: 'TenantOS server running' });
+});
+
+
+app.get('/api/tenant/info', resolveTenant, (req, res) => {
+  const { name, subdomain, branding } = req.tenant;
+  res.json({ name, subdomain, branding });
+});
+
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).json({ message: 'Server error' });
 });
 
 const PORT = process.env.PORT || 5000;

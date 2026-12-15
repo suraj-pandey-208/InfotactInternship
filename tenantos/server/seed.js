@@ -1,10 +1,10 @@
 require('dotenv').config();
 const { Tenant, masterConn } = require('./config/db');
 
-// 2 test companies banata hai
+
 async function seed() {
   try {
-    await Tenant.deleteMany({}); // purana data saaf
+    await Tenant.deleteMany({}); 
 
     await Tenant.create([
       {
@@ -25,7 +25,7 @@ async function seed() {
   } catch (err) {
     console.error('Seed failed:', err.message);
   } finally {
-    await masterConn.close(); // kaam khatam, connection band
+    await masterConn.close(); 
   }
 }
 
