@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { getSubdomain } from './utils/tenant';
 import { fetchTenantInfo } from './api/tenant';
+import Login from './pages/Login';
 
 export default function App() {
   const [tenant, setTenant] = useState(null); 
@@ -28,7 +29,7 @@ export default function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/login" element={<h1>Login: {tenant.name}</h1>} />
-        <Route path="*" element={<Navigate to="/login" />} />
+        <Route path="/login" element={<Login tenant={tenant} />} />
       </Routes>
     </BrowserRouter>
   );
