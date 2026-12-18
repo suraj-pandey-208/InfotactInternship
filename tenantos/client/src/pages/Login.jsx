@@ -1,4 +1,3 @@
-// Tenant ki branding (naam, color, logo) ke hisaab se login screen dikhata hai
 export default function Login({ tenant }) {
   const color = tenant.branding.primaryColor;
   const logo = tenant.branding.logoUrl;
@@ -18,7 +17,7 @@ export default function Login({ tenant }) {
       borderRadius: 12,
       boxShadow: '0 4px 16px rgba(0,0,0,0.1)',
       textAlign: 'center',
-      borderTop: `6px solid ${color}`, // tenant ka color
+      borderTop: `6px solid ${color}`, 
     },
     input: {
       display: 'block',
@@ -32,7 +31,7 @@ export default function Login({ tenant }) {
     button: {
       width: '100%',
       padding: 10,
-      background: color, // tenant ka color
+      background: color, 
       color: '#fff',
       border: 'none',
       borderRadius: 6,
@@ -41,10 +40,10 @@ export default function Login({ tenant }) {
     },
   };
 
-  // Abhi sirf UI hai, asli login Week 3 me aayega
+  
   const handleSubmit = (e) => {
     e.preventDefault();
-    alert(`Login logic Week 3 me aayega (${tenant.name})`);
+    alert(`(${tenant.name})`);
   };
 
   return (
