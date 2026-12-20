@@ -1,10 +1,8 @@
 const mongoose = require('mongoose');
 
-// Cache: "acme" -> acme ka connection, "globex" -> globex ka connection
 const connections = new Map();
 
 function getTenantConnection(tenant) {
-  // Pehle se bana hua hai to wahi return karo (pooling ka main idea)
   if (connections.has(tenant.subdomain)) {
     return connections.get(tenant.subdomain);
   }
@@ -28,7 +26,6 @@ function getActiveCount() {
   return connections.size;
 }
 
-// Server band hone par saare connections band karo
 async function closeAllConnections() {
   for (const conn of connections.values()) {
     await conn.close();
