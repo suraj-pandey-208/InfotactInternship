@@ -16,13 +16,11 @@ app.get('/health', (req, res) => {
   res.json({ ok: true, message: 'TenantOS server running' });
 });
 
-// Week 1: tenant ki public info
 app.get('/api/tenant/info', resolveTenant, (req, res) => {
   const { name, subdomain, branding } = req.tenant;
   res.json({ name, subdomain, branding });
 });
 
-// Week 2 Day 1: tenant DB connection check
 app.get('/api/tenant/db-check', resolveTenant, tenantDb, async (req, res, next) => {
   try {
     await req.db.asPromise();
@@ -38,11 +36,9 @@ app.get('/api/tenant/db-check', resolveTenant, tenantDb, async (req, res, next) 
   }
 });
 
-// Week 2 Day 2: tenant-scoped routes
-// Order zaroori hai: pehle tenant resolve, phir uska DB, phir route
+
 app.use('/api/projects', resolveTenant, tenantDb, projectRoutes);
 
-// Global error handler (hamesha routes ke baad)
 app.use((err, req, res, next) => {
   console.error(err);
   res.status(500).json({ message: 'Server error' });

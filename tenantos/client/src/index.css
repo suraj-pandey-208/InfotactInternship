@@ -1,4 +1,75 @@
+:root {
+  --primary: #4f46e5; /* default, tenant ka color aate hi override ho jayega */
+}
+
 body {
   margin: 0;
   font-family: system-ui, sans-serif;
+  background: #f3f4f6;
+}
+
+.center-msg {
+  text-align: center;
+  margin-top: 80px;
+}
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-card {
+  width: 360px;
+  padding: 32px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  border-top: 6px solid var(--primary);
+}
+
+.login-card h1 {
+  margin-top: 0;
+  color: var(--primary);
+}
+
+.login-card .subtitle {
+  color: #6b7280;
+}
+
+.login-logo {
+  height: 48px;
+  margin-bottom: 8px;
+}
+
+.login-input {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  box-sizing: border-box;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+}
+
+.login-input:focus {
+  outline: 2px solid var(--primary);
+  border-color: transparent;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 10px;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.login-btn:hover {
+  opacity: 0.9;
 }

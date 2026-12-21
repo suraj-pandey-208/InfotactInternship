@@ -40,7 +40,6 @@ router.delete('/:id', async (req, res, next) => {
     }
     res.json({ message: 'Project deleted' });
   } catch (err) {
-    // galat id format par bhi 400 do, 500 nahi
     if (err.name === 'CastError') {
       return res.status(400).json({ message: 'Invalid project id' });
     }

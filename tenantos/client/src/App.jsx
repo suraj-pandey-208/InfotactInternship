@@ -1,35 +1,25 @@
-import { useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { getSubdomain } from './utils/tenant';
-import { fetchTenantInfo } from './api/tenant';
+import { useTenant } from './context/TenantContext';
 import Login from './pages/Login';
 
 export default function App() {
-  const [tenant, setTenant] = useState(null); 
-  const [error, setError] = useState(null);  
-  const subdomain = getSubdomain();
+  const { status } = useTenant();
 
-  useEffect(() => {
-    if (!subdomain) return; 
-
-    fetchTenantInfo()
-      .then(setTenant)
-      .catch(() => setError('Workspace not found'));
-  }, [subdomain]);
-
-  if (!subdomain) {
-    return <h2>Welcome</h2>;
+  if (status === 'loading') return <p className="center-msg">Loading...</p>;
+  if (status === 'none') {
+    return (
+      <h2 className="center-msg">
+        TenantOS me welcome! Apni company ka URL kholo (jaise acme.localhost:5173)
+      </h2>
+    );
   }
-
-  if (error) return <h2>{error}</h2>;
-
-  if (!tenant) return <p>Loading...</p>;
+  if (status === 'error') return <h2 className="center-msg">Workspace not found</h2>;
 
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/login" element={<h1>Login: {tenant.name}</h1>} />
-        <Route path="/login" element={<Login tenant={tenant} />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="*" element={<Navigate to="/login" />} />
       </Routes>
     </BrowserRouter>
   );
