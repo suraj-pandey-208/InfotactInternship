@@ -4,6 +4,8 @@ const cors = require('cors');
 require('./config/db');
 const resolveTenant = require('./middleware/resolveTenant');
 const tenantDb = require('./middleware/tenantDb');
+const auth = require('./middleware/auth');
+const authRoutes = require('./routes/auth');
 const projectRoutes = require('./routes/projects');
 const { getActiveCount, closeAllConnections } = require('./config/tenantConnection');
 
@@ -36,8 +38,9 @@ app.get('/api/tenant/db-check', resolveTenant, tenantDb, async (req, res, next) 
   }
 });
 
+app.use('/api/auth', resolveTenant, tenantDb, authRoutes);
 
-app.use('/api/projects', resolveTenant, tenantDb, projectRoutes);
+app.use('/api/projects', resolveTenant, tenantDb, auth, projectRoutes);
 
 app.use((err, req, res, next) => {
   console.error(err);

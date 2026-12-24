@@ -1,7 +1,12 @@
 const projectSchema = require('./Project');
+const userSchema = require('./User');
 
 function getProjectModel(conn) {
   return conn.models.Project || conn.model('Project', projectSchema);
 }
 
-module.exports = { getProjectModel };
+function getUserModel(conn) {
+  return conn.models.User || conn.model('User', userSchema);
+}
+
+module.exports = { getProjectModel, getUserModel };
