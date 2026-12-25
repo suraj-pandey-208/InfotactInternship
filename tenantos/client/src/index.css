@@ -73,3 +73,28 @@ body {
 .login-btn:hover {
   opacity: 0.9;
 }
+
+.dash { max-width: 720px; margin: 0 auto; padding: 24px; }
+.dash-header {
+  display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 4px solid var(--primary); padding-bottom: 12px; margin-bottom: 24px;
+}
+.dash-header h2 { margin: 0; color: var(--primary); }
+.badge {
+  background: var(--primary); color: #fff; padding: 2px 8px;
+  border-radius: 999px; font-size: 12px;
+}
+.btn {
+  padding: 8px 14px; background: var(--primary); color: #fff;
+  border: none; border-radius: 6px; cursor: pointer;
+}
+.btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+.btn-danger { background: #dc2626; }
+.add-form { display: flex; gap: 8px; margin-bottom: 16px; }
+.add-form input { flex: 1; padding: 8px; border: 1px solid #d1d5db; border-radius: 6px; }
+.project {
+  display: flex; justify-content: space-between; align-items: center;
+  background: #fff; padding: 12px 16px; border-radius: 8px; margin-bottom: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+.error { color: #dc2626; margin: 8px 0; }
