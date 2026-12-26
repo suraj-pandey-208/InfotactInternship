@@ -7,6 +7,7 @@ const tenantDb = require('./middleware/tenantDb');
 const auth = require('./middleware/auth');
 const authRoutes = require('./routes/auth');
 const projectRoutes = require('./routes/projects');
+const userRoutes = require('./routes/users');
 const { getActiveCount, closeAllConnections } = require('./config/tenantConnection');
 
 const app = express();
@@ -38,9 +39,12 @@ app.get('/api/tenant/db-check', resolveTenant, tenantDb, async (req, res, next) 
   }
 });
 
+// Auth (login/setup public hain, /me ke andar auth laga hai)
 app.use('/api/auth', resolveTenant, tenantDb, authRoutes);
 
+// Baaki sab login ke baad: tenant resolve, uska DB, token check, phir route
 app.use('/api/projects', resolveTenant, tenantDb, auth, projectRoutes);
+app.use('/api/users', resolveTenant, tenantDb, auth, userRoutes);
 
 app.use((err, req, res, next) => {
   console.error(err);

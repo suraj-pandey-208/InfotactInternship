@@ -2,11 +2,19 @@ const express = require('express');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const { getUserModel } = require('../models/getModels');
+const { permissionsFor } = require('../config/permissions');
 const auth = require('../middleware/auth');
 
 const router = express.Router();
 
-const toUser = (u) => ({ id: u._id, name: u.name, email: u.email, role: u.role });
+// Response me password kabhi nahi jayega
+const toUser = (u) => ({
+  id: u._id,
+  name: u.name,
+  email: u.email,
+  role: u.role,
+  permissions: permissionsFor(u.role),
+});
 
 function signToken(user, tenant) {
   return jwt.sign(
@@ -16,6 +24,7 @@ function signToken(user, tenant) {
   );
 }
 
+// POST /api/auth/setup -> tenant ka PEHLA admin (sirf tab chalega jab koi user na ho)
 router.post('/setup', async (req, res, next) => {
   try {
     const { name, email, password } = req.body;
@@ -39,6 +48,7 @@ router.post('/setup', async (req, res, next) => {
   }
 });
 
+// POST /api/auth/login
 router.post('/login', async (req, res, next) => {
   try {
     const { email, password } = req.body;
@@ -49,6 +59,7 @@ router.post('/login', async (req, res, next) => {
     const User = getUserModel(req.db);
     const user = await User.findOne({ email: email.toLowerCase() }).select('+password');
 
+    // Dono case me same message, taaki pata na chale email exist karta hai ya nahi
     const ok = user && (await bcrypt.compare(password, user.password));
     if (!ok) {
       return res.status(401).json({ message: 'Invalid email or password' });
@@ -60,6 +71,7 @@ router.post('/login', async (req, res, next) => {
   }
 });
 
+// GET /api/auth/me -> token se current user
 router.get('/me', auth, async (req, res, next) => {
   try {
     const User = getUserModel(req.db);

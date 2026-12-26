@@ -34,8 +34,13 @@ export function AuthProvider({ children }) {
     setUser(null);
   }
 
+  // Permission hai ya nahi: can('project:create')
+  function can(permission) {
+    return !!user?.permissions?.includes(permission);
+  }
+
   return (
-    <AuthContext.Provider value={{ user, loading, login, logout }}>
+    <AuthContext.Provider value={{ user, loading, login, logout, can }}>
       {children}
     </AuthContext.Provider>
   );

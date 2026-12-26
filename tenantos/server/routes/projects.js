@@ -1,12 +1,13 @@
 const express = require('express');
 const { getProjectModel } = require('../models/getModels');
+const requirePermission = require('../middleware/requirePermission');
 
 const router = express.Router();
 
-// GET /api/projects -> sirf is tenant ke projects
-router.get('/', async (req, res, next) => {
+// GET /api/projects -> sirf is tenant ke projects (project:read chahiye)
+router.get('/', requirePermission('project:read'), async (req, res, next) => {
   try {
-    const Project = getProjectModel(req.db); // req.db = is tenant ka DB
+    const Project = getProjectModel(req.db);
     const projects = await Project.find().sort({ createdAt: -1 });
     res.json(projects);
   } catch (err) {
@@ -14,8 +15,8 @@ router.get('/', async (req, res, next) => {
   }
 });
 
-// POST /api/projects -> is tenant ke DB me naya project
-router.post('/', async (req, res, next) => {
+// POST /api/projects -> naya project (project:create chahiye)
+router.post('/', requirePermission('project:create'), async (req, res, next) => {
   try {
     const { name, description, status } = req.body;
     if (!name) {
@@ -30,8 +31,8 @@ router.post('/', async (req, res, next) => {
   }
 });
 
-// DELETE /api/projects/:id -> is tenant ke DB se project hatao
-router.delete('/:id', async (req, res, next) => {
+// DELETE /api/projects/:id -> project hatao (project:delete chahiye)
+router.delete('/:id', requirePermission('project:delete'), async (req, res, next) => {
   try {
     const Project = getProjectModel(req.db);
     const deleted = await Project.findByIdAndDelete(req.params.id);
@@ -40,6 +41,7 @@ router.delete('/:id', async (req, res, next) => {
     }
     res.json({ message: 'Project deleted' });
   } catch (err) {
+    // galat id format par bhi 400 do, 500 nahi
     if (err.name === 'CastError') {
       return res.status(400).json({ message: 'Invalid project id' });
     }

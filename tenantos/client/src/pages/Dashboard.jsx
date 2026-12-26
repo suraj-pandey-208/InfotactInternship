@@ -5,7 +5,7 @@ import { useTenant } from '../context/TenantContext';
 
 export default function Dashboard() {
   const { tenant } = useTenant();
-  const { user, logout } = useAuth();
+  const { user, logout, can } = useAuth();
 
   const [projects, setProjects] = useState([]);
   const [name, setName] = useState('');
@@ -33,6 +33,16 @@ export default function Dashboard() {
     }
   }
 
+  async function deleteProject(id) {
+    setError('');
+    try {
+      await api(`/api/projects/${id}`, { method: 'DELETE' });
+      loadProjects();
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
   return (
     <div className="dash">
       <div className="dash-header">
@@ -45,21 +55,30 @@ export default function Dashboard() {
         </div>
       </div>
 
-      <form className="add-form" onSubmit={addProject}>
-        <input
-          placeholder="Naya project ka naam"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          required
-        />
-        <button className="btn" type="submit">Add</button>
-      </form>
+      {/* Sirf project:create wale ko form dikhega */}
+      {can('project:create') && (
+        <form className="add-form" onSubmit={addProject}>
+          <input
+            placeholder="Naya project ka naam"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            required
+          />
+          <button className="btn" type="submit">Add</button>
+        </form>
+      )}
 
       {error && <p className="error">{error}</p>}
 
       {projects.map((p) => (
         <div className="project" key={p._id}>
           <span>{p.name}</span>
+          {/* Sirf project:delete wale ko delete button dikhega */}
+          {can('project:delete') && (
+            <button className="btn btn-danger" onClick={() => deleteProject(p._id)}>
+              Delete
+            </button>
+          )}
         </div>
       ))}
     </div>
